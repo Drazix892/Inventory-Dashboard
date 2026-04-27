@@ -71,6 +71,12 @@ const DASHBOARD_HTML = `<!doctype html>
       }
       th { background: #fafbfc; color: var(--muted); font-weight: 600; }
       tr:last-child td { border-bottom: none; }
+      tr.out-of-stock td {
+        background: #fde2e2;
+        color: var(--high);
+        font-weight: 600;
+      }
+      tr.out-of-stock .badge { background: #f8caca; color: var(--high); }
       .badge {
         display: inline-block;
         padding: 2px 8px;
@@ -143,6 +149,9 @@ const DASHBOARD_HTML = `<!doctype html>
         itemsEl.innerHTML = "";
         for (const item of data.items) {
           const tr = document.createElement("tr");
+          if (item.stock === 0) {
+            tr.classList.add("out-of-stock");
+          }
           tr.innerHTML =
             "<td>" + item.id + "</td>" +
             "<td>" + item.name + "</td>" +
